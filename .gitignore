@@ -45,10 +45,11 @@ datasets/
 *.tar.gz
 *.zip
 
-# Checkpoints
+# Checkpoints (the released paper weights under weights/ are explicitly allowed)
 *.pt
 *.pth
 *.ckpt
+!weights/*.pt
 
 # Notebook checkpoints
 .ipynb_checkpoints/

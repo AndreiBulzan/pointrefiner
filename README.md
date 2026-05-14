@@ -75,32 +75,29 @@ NVIDIA H200 NVL GPU. CPU inference also works out of the box.
 
 ## Quickstart: single-image inference
 
-Run a single prediction from an image + (x, y) click using a downloaded
-checkpoint:
+The released checkpoints live in [`weights/`](weights/) (5.2 MB total).
+Run a single prediction from an image + (x, y) click:
 
 ```bash
 python predict.py \
-  --ckpt path/to/lvis_point_large.pt \
-  --scalenet-ckpt path/to/lvis_scalenet_base.pt \
+  --ckpt weights/pointrefiner_large.pt \
+  --scalenet-ckpt weights/scalenet_base.pt \
   --image path/to/image.jpg \
   --click 532 410 \
   --out-mask out_mask.png \
   --out-overlay out_overlay.png
 ```
 
-For a UI you can click and see results interactively (uses OpenCV trackbars
+For a UI where you click and see results interactively (uses OpenCV trackbars
 for threshold and crop side):
 
 ```bash
 python click_demo.py \
-  --ckpt path/to/lvis_point_large.pt \
-  --scalenet-ckpt path/to/lvis_scalenet_base.pt \
+  --ckpt weights/pointrefiner_large.pt \
+  --scalenet-ckpt weights/scalenet_base.pt \
   --images-dir path/to/coco/images \
   --split val2017 --shuffle --seed 0
 ```
-
-See [Pretrained weights](#pretrained-weights-and-evaluation-artifacts) below
-for download links.
 
 ---
 
@@ -114,8 +111,8 @@ This reproduces the main results table.
 
 ```bash
 python paper_eval.py \
-  --ckpt runs/lvis_point_large_roi256_gt2scalenet_bigbins_aligned/best.pt \
-  --scalenet-ckpt runs/lvis_scalenet_base_bigbins_ctx160_fixed768_m130/best.pt \
+  --ckpt weights/pointrefiner_large.pt \
+  --scalenet-ckpt weights/scalenet_base.pt \
   --images-dir path/to/coco/images \
   --annotations path/to/lvis_v1_val.json \
   --min-box-size 10 \
@@ -217,6 +214,11 @@ checkpoints are refiner Large + ScaleNet Base.
 ├── assets/
 │   ├── pipeline.png              ← system pipeline figure
 │   └── architecture.png          ← refiner architecture figure
+├── weights/                      ← released paper checkpoints (5.2 MB total)
+│   ├── README.md
+│   ├── pointrefiner_large.pt     ← PointRefiner-Large refiner (3.6 MB)
+│   ├── pointrefiner_base.pt      ← PointRefiner-Base refiner (1.4 MB)
+│   └── scalenet_base.pt          ← ScaleNet-Base classifier (338 KB)
 ├── point_refiner/                ← Python package
 │   ├── __init__.py
 │   ├── data.py                   ← LVIS dataset + ROI crop sampling
@@ -266,17 +268,24 @@ checkpoints are refiner Large + ScaleNet Base.
 
 ## Pretrained weights and evaluation artifacts
 
-Trained checkpoints and the full evaluation JSONs (including per-instance IoU
-arrays) are released separately via Zenodo:
+The three canonical paper checkpoints ship directly in the repository under
+[`weights/`](weights/) (5.2 MB total, see [`weights/README.md`](weights/README.md)
+for a per-file description):
+
+| File | Params | Size | Description |
+|---|---:|---:|---|
+| `weights/pointrefiner_large.pt` | 893K | 3.6 MB | PointRefiner-Large refiner (paper headline) |
+| `weights/pointrefiner_base.pt`  | 351K | 1.4 MB | PointRefiner-Base refiner (smaller variant) |
+| `weights/scalenet_base.pt`      |  78K | 338 KB | ScaleNet-Base classifier (used by both refiners) |
+
+Full per-instance evaluation JSONs (the per-sample IoU arrays, ~7 MB each)
+will be released alongside the paper via Zenodo:
 
 > **DOI:** *[Zenodo DOI to be inserted upon paper acceptance]*
 
-The Zenodo bundle contains:
-
-- `lvis_point_large_roi256_gt2scalenet_bigbins_aligned/best.pt` (PointRefiner-Large refiner, 893K params)
-- `lvis_scalenet_base_bigbins_ctx160_fixed768_m130/best.pt` (ScaleNet base, 78K params)
-- `lvis_point_base_*` and `lvis_scalenet_small_*` (smaller variants)
-- Full per-instance result JSONs (`v2_best_full_187k.json`, etc.)
+The Zenodo bundle will additionally contain the smaller-variant ScaleNet
+checkpoints used in the development-history experiments (see
+[`experiments/README.md`](experiments/README.md)).
 
 ---
 
