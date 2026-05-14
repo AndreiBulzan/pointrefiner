@@ -62,8 +62,8 @@ advantage at small object scales.
 PointRefiner is a plain PyTorch project with no custom CUDA kernels.
 
 ```bash
-git clone https://github.com/<user>/point-refiner.git
-cd point-refiner
+git clone https://github.com/AndreiBulzan/pointrefiner.git
+cd pointrefiner
 python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 ```
