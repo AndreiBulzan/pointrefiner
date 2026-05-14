@@ -1,0 +1,58 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+dist/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+.env
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Training artifacts (kept locally; trained weights are released via Zenodo)
+runs/
+runs_smoke/
+out/
+out_smoke/
+click_out/
+click_out_*/
+viz/
+viz_more/
+viz_smoke*/
+
+# Datasets (not redistributed)
+data/
+datasets/
+*.tar
+*.tar.gz
+*.zip
+
+# Checkpoints
+*.pt
+*.pth
+*.ckpt
+
+# Notebook checkpoints
+.ipynb_checkpoints/
+
+# Logs
+*.log
+nohup.out
