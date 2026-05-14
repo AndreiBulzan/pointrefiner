@@ -84,9 +84,14 @@ python predict.py \
   --scalenet-ckpt weights/scalenet_base.pt \
   --image path/to/image.jpg \
   --click 532 410 \
-  --out-mask out_mask.png \
-  --out-overlay out_overlay.png
+  --out-dir out
 ```
+
+The output directory will contain `mask.png` (binary mask at full image
+resolution), `overlay.png` (mask + bounding box drawn on the input), and
+`pred.json` (click coordinates, predicted box, simplified mask contour, and
+the crop scale ScaleNet selected). CPU works out of the box — add
+`--device cpu` if you don't have a GPU available.
 
 For a UI where you click and see results interactively (uses OpenCV trackbars
 for threshold and crop side):
@@ -279,13 +284,15 @@ for a per-file description):
 | `weights/scalenet_base.pt`      |  78K | 338 KB | ScaleNet-Base classifier (used by both refiners) |
 
 Full per-instance evaluation JSONs (the per-sample IoU arrays, ~7 MB each)
-will be released alongside the paper via Zenodo:
+and the smaller-variant ScaleNet checkpoints used in the development-history
+experiments are archived on Zenodo:
 
-> **DOI:** *[Zenodo DOI to be inserted upon paper acceptance]*
+> **DOI:** [10.5281/zenodo.20181122](https://doi.org/10.5281/zenodo.20181122)
 
-The Zenodo bundle will additionally contain the smaller-variant ScaleNet
-checkpoints used in the development-history experiments (see
-[`experiments/README.md`](experiments/README.md)).
+The Zenodo record contains the full per-instance IoU arrays for every method
+in the main results table (PointRefiner-Base/Large, SAM 1 ViT-B,
+SAM 2.1-Tiny/Large, MobileSAM, EdgeSAM, EfficientSAM-Ti) plus the auxiliary
+ScaleNet checkpoints referenced in [`experiments/README.md`](experiments/README.md).
 
 ---
 
