@@ -299,15 +299,16 @@ ScaleNet checkpoints referenced in [`experiments/README.md`](experiments/README.
 ## Citation
 
 If you use PointRefiner, the protocol, or the click list in your work, please
-cite the paper:
+cite the repository for now (this entry will be replaced with the journal
+reference once the paper is published):
 
 ```bibtex
-@article{bulzan2026pointrefiner,
-  title   = {PointRefiner: Sub-Million Parameter Point-Prompted Instance Segmentation},
-  author  = {Bulzan, Andrei-{\c{S}}tefan and Cern{\u{a}}zanu-Gl{\u{a}}van, Cosmin},
-  journal = {Neurocomputing},
-  year    = {2026},
-  note    = {Under review}
+@misc{bulzan2026pointrefiner,
+  title  = {PointRefiner: Sub-Million Parameter Point-Prompted Instance Segmentation},
+  author = {Bulzan, Andrei-{\c{S}}tefan and Cern{\u{a}}zanu-Gl{\u{a}}van, Cosmin},
+  year   = {2026},
+  howpublished = {GitHub repository},
+  url    = {https://github.com/AndreiBulzan/pointrefiner}
 }
 ```
 
